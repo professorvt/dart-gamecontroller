@@ -1,0 +1,39 @@
+# dart_gamecontroller
+
+> Zero-dependency gamepad library for Dart and Flutter with a platform-neutral state engine. Before/on/after hooks for 17 buttons and two analog sticks, deadzone filtering, PS2/PS3 remapping, an external input bridge, a hardware-free virtual simulator and a key-code driven keyboard simulator. Adapters for the Linux joystick API and Windows XInput in separate libraries.
+
+- Package: `dart_gamecontroller` on pub.dev, Dart 3+, no dependencies besides the SDK
+- The main library is pure Dart (web-safe); adapters need dart:io and dart:ffi
+- License: ISC
+
+## Install
+
+```yaml
+dependencies:
+  dart_gamecontroller: ^0.1.0
+```
+
+## Core concepts
+
+- Buttons: a b x y l1 r1 l2 r2 l3 r3 up down left right select start menu (enum Button). Sticks: Stick.left, Stick.right.
+- `before` fires once on press, `onButton`/`onStick` fire on every update while active, `after` fires once on release.
+- Exceptions inside hooks are reported through `Gamepad.onError`; they never stop other hooks.
+- `GamepadManager.poll()` runs one update; `start()` polls on a timer.
+
+## API summary
+
+- GamepadManager: onConnect, onDisconnect, gamepad, gamepads, createExternalGamepad, pushExternalState, removeExternalGamepad, simulateConnect, simulateDisconnect, poll, start, stop, close
+- Gamepad: before, onButton, onStick, after, off, setMapping, vibrate, setVibrationHandler, pressVirtualButton, moveVirtualStick, setNamedState, releaseAll, update, onError
+- KeyboardSimulator(pad): keyDown, keyUp, releaseAll
+- Adapters: package:dart_gamecontroller/adapters/linux.dart (LinuxJoystickAdapter), package:dart_gamecontroller/adapters/xinput.dart (XInputAdapter, Windows only), or implement PlatformAdapter
+
+## Limits
+
+- No built-in Flutter, web or macOS hardware adapter: use the external bridge or the simulator.
+- The Linux adapter assumes the Xbox (xpad) joystick numbering; use setMapping for other controllers.
+- The connection type (USB, Bluetooth) is not visible to the library.
+
+## Links
+
+- [README](https://github.com/professorvt/dart_gamecontroller#readme)
+- [Issues](https://github.com/professorvt/dart_gamecontroller/issues)

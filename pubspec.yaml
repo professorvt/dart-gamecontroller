@@ -1,0 +1,17 @@
+name: dart_gamecontroller
+description: Zero-dependency gamepad library for Dart and Flutter with before/on/after hooks, deadzone, PS2/PS3 remapping, an external input bridge and a hardware-free simulator.
+version: 0.1.0
+repository: https://github.com/professorvt/dart_gamecontroller
+issue_tracker: https://github.com/professorvt/dart_gamecontroller/issues
+topics:
+  - gamepad
+  - joystick
+  - controller
+  - xbox
+  - dualsense
+
+environment:
+  sdk: ^3.0.0
+
+dev_dependencies:
+  test: ^1.25.0
